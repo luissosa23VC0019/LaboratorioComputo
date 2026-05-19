@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "tipo": "Manual",
+  "programacion": "manual",
+  "generado_por": "Administrador",
+  "generado_en": "2026-05-12 16:51:21",
+  "base_datos": "laboratorio",
+  "total_tablas": 4,
+  "total_registros": 16,
+  "tablas": {
+    "acceso": {
+      "columnas": [
+        "id_acceso",
+        "id_usuario",
+        "id_equipo",
+        "tipo",
+        "fecha_hora"
+      ],
+      "filas": [
+        {
+          "id_acceso": 1,
+          "id_usuario": 2,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:04:00"
+          }
+        },
+        {
+          "id_acceso": 2,
+          "id_usuario": 3,
+          "id_equipo": 3,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 15:29:00"
+          }
+        },
+        {
+          "id_acceso": 3,
+          "id_usuario": 3,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:19:00"
+          }
+        },
+        {
+          "id_acceso": 4,
+          "id_usuario": 5,
+          "id_equipo": 3,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:45:16"
+          }
+        }
+      ]
+    },
+    "equipo": {
+      "columnas": [
+        "id_equipo",
+        "codigo",
+        "nombre",
+        "tipo",
+        "ubicacion",
+        "estado",
+        "condicion",
+        "id_usuario_asignado",
+        "fecha_registro"
+      ],
+      "filas": [
+        {
+          "id_equipo": 1,
+          "codigo": "EQ-001",
+          "nombre": "PC-LAB-001",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 1",
+          "estado": "En uso",
+          "condicion": "Funcional",
+          "id_usuario_asignado": 2,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_equipo": 2,
+          "codigo": "EQ-002",
+          "nombre": "PC-LAB-002",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 2",
+          "estado": "Mantenimiento",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_equipo": 3,
+          "codigo": "EQ-003",
+          "nombre": "PC-LAB-003",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 3",
+          "estado": "En uso",
+          "condicion": "Funcional",
+          "id_usuario_asignado": 5,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_equipo": 4,
+          "codigo": "EQ-004",
+          "nombre": "PC-LAB-004",
+          "tipo": "Computadora",
+          "ubicacion": "Fila B - Puesto 1",
+          "estado": "Disponible",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_equipo": 5,
+          "codigo": "EQ-005",
+          "nombre": "PC-LAB-005",
+          "tipo": "Computadora",
+          "ubicacion": "Fila B - Puesto 2",
+          "estado": "Disponible",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        }
+      ]
+    },
+    "incidencia": {
+      "columnas": [
+        "id_incidencia",
+        "folio",
+        "id_equipo",
+        "descripcion",
+        "estado",
+        "id_usuario_reporta",
+        "fecha_reporte",
+        "fecha_actualizacion"
+      ],
+      "filas": [
+        {
+          "id_incidencia": 1,
+          "folio": "INC-001",
+          "id_equipo": 2,
+          "descripcion": "Equipo en mantenimiento preventivo",
+          "estado": "En proceso",
+          "id_usuario_reporta": 1,
+          "fecha_reporte": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          },
+          "fecha_actualizacion": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_incidencia": 2,
+          "folio": "INC-002",
+          "id_equipo": 5,
+          "descripcion": "equipo no enciende",
+          "estado": "Abierta",
+          "id_usuario_reporta": 1,
+          "fecha_reporte": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:48:24"
+          },
+          "fecha_actualizacion": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:48:24"
+          }
+        }
+      ]
+    },
+    "usuario": {
+      "columnas": [
+        "id_usuario",
+        "nombre",
+        "numero_control",
+        "carrera",
+        "grupo",
+        "correo",
+        "password",
+        "rol",
+        "estado",
+        "credencial_codigo",
+        "fecha_registro"
+      ],
+      "filas": [
+        {
+          "id_usuario": 1,
+          "nombre": "Administrador",
+          "numero_control": "ADM-001",
+          "carrera": null,
+          "grupo": null,
+          "correo": "admin@laboratorio.edu",
+          "password": "$2b$12$seR0Za4ZbPLWevMDu/rJdOiFIj9ZqIhSDU5/gH5oDR.NcDN7UJZ6C",
+          "rol": "Administrador",
+          "estado": "Activo",
+          "credencial_codigo": "ADM-001",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_usuario": 2,
+          "nombre": "Luis Rosales de Jesus",
+          "numero_control": "20240001",
+          "carrera": "Ingenier?a en Sistemas",
+          "grupo": "7A",
+          "correo": "luis.rosales@laboratorio.edu",
+          "password": "$2b$12$jtTlViU8RJWn8SW8Vrn3EeHGySyX1BTDRG3Qt1xNpenfqdRA6VSk2",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "20240001",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_usuario": 3,
+          "nombre": "Mar?a L?pez Hern?ndez",
+          "numero_control": "20240002",
+          "carrera": "Ingenier?a en Sistemas",
+          "grupo": "7A",
+          "correo": "maria.lopez@laboratorio.edu",
+          "password": "$2b$12$jtTlViU8RJWn8SW8Vrn3EeHGySyX1BTDRG3Qt1xNpenfqdRA6VSk2",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "20240002",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_usuario": 4,
+          "nombre": "Docente Laboratorio",
+          "numero_control": "DOC-001",
+          "carrera": null,
+          "grupo": null,
+          "correo": "docente@laboratorio.edu",
+          "password": "$2b$12$G9rhmiGLZb4SfhzrPA6gLOhWh6cs8MarOLb7h/SY9aLUkntGhEkKi",
+          "rol": "Docente",
+          "estado": "Activo",
+          "credencial_codigo": "DOC-001",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:39:00"
+          }
+        },
+        {
+          "id_usuario": 5,
+          "nombre": "Luis Humberto Sosa Patricio",
+          "numero_control": "23VC0019",
+          "carrera": "ING. Sistemas Computacionales",
+          "grupo": "6A",
+          "correo": "luis.sosa@itsvc.edu.mx",
+          "password": "$2b$12$Xng.erCBXf9O66YyRzGPnOiltmTfUCLmm7D6YA8dTnAqUldGfr7lG",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "23VC0019",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:44:08"
+          }
+        }
+      ]
+    }
+  }
+}

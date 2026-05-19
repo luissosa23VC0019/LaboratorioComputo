@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Credencial Virtual</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+@media print {
+  body{ background:white !important; }
+  .no-print{ display:none !important; }
+}
+</style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+<div>
+  <div class="no-print mb-4 flex justify-end gap-3">
+    <a href="/usuarios" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-semibold">Volver</a>
+    <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold">Imprimir</button>
+  </div>
+
+  <div class="relative overflow-hidden rounded-2xl border border-gray-300 bg-white w-[650px] h-[285px] shadow">
+    <div class="absolute inset-0 text-[130px] font-bold text-gray-100 rotate-[-24deg] flex items-center justify-center">TEC</div>
+    <div class="absolute bottom-0 left-0 right-0 h-16 bg-blue-900"></div>
+    <div class="absolute bottom-16 left-0 right-0 h-10 bg-gray-300 rounded-tr-[70%]"></div>
+
+    <div class="relative z-10 grid grid-cols-12 h-full p-6">
+      <div class="col-span-4 flex items-center justify-center">
+        <div class="bg-white border-2 border-gray-500 w-40 h-40 flex items-center justify-center">
+          <div id="qrBox"></div>
+        </div>
+      </div>
+
+      <div class="col-span-8">
+        <div class="text-blue-900 font-bold text-center mb-4">ESTUDIANTE</div>
+        <div class="text-blue-900 font-bold text-2xl leading-tight mb-5">TECNOLÓGICO<br>NACIONAL DE MÉXICO</div>
+
+        <div class="grid grid-cols-[85px_1fr] gap-y-1 text-sm">
+          <div class="text-gray-600">Nombre:</div>
+          <div class="font-bold">{{ usuario.nombre }}</div>
+          <div class="text-gray-600">Carrera:</div>
+          <div class="font-bold">{{ usuario.carrera or 'N/A' }}</div>
+          <div class="text-gray-600">Control:</div>
+          <div class="font-bold">{{ usuario.numero_control }}</div>
+          <div class="text-gray-600">Grupo:</div>
+          <div class="font-bold">{{ usuario.grupo or 'N/A' }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+new QRCode(document.getElementById("qrBox"), {
+  text: {{ usuario.numero_control|tojson }},
+  width: 135,
+  height: 135,
+  correctLevel: QRCode.CorrectLevel.M
+});
+</script>
+
+</body>
+</html>
+

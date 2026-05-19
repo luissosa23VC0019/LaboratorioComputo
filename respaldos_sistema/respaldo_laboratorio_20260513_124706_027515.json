@@ -1,0 +1,569 @@
+{
+  "version": 1,
+  "tipo": "Manual",
+  "programacion": "manual",
+  "generado_por": "Administrador",
+  "generado_en": "2026-05-13 12:47:06",
+  "base_datos": "laboratorio",
+  "total_tablas": 4,
+  "total_registros": 45,
+  "tablas": {
+    "acceso": {
+      "columnas": [
+        "id_acceso",
+        "id_usuario",
+        "id_equipo",
+        "tipo",
+        "fecha_hora"
+      ],
+      "filas": [
+        {
+          "id_acceso": 1,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 19:15:03"
+          }
+        },
+        {
+          "id_acceso": 2,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:05:02"
+          }
+        },
+        {
+          "id_acceso": 3,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:10:36"
+          }
+        },
+        {
+          "id_acceso": 4,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:11:01"
+          }
+        },
+        {
+          "id_acceso": 5,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:17:40"
+          }
+        },
+        {
+          "id_acceso": 6,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:18:03"
+          }
+        },
+        {
+          "id_acceso": 7,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:28:16"
+          }
+        },
+        {
+          "id_acceso": 8,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:33:14"
+          }
+        },
+        {
+          "id_acceso": 9,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 21:34:30"
+          }
+        },
+        {
+          "id_acceso": 10,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:21:02"
+          }
+        },
+        {
+          "id_acceso": 11,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:21:10"
+          }
+        },
+        {
+          "id_acceso": 12,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:21:23"
+          }
+        },
+        {
+          "id_acceso": 13,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:26:59"
+          }
+        },
+        {
+          "id_acceso": 14,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:32:17"
+          }
+        },
+        {
+          "id_acceso": 15,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:41:26"
+          }
+        },
+        {
+          "id_acceso": 16,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:48:22"
+          }
+        },
+        {
+          "id_acceso": 17,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 16:58:52"
+          }
+        },
+        {
+          "id_acceso": 18,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 17:04:39"
+          }
+        },
+        {
+          "id_acceso": 19,
+          "id_usuario": 2,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 17:40:12"
+          }
+        },
+        {
+          "id_acceso": 20,
+          "id_usuario": 2,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 17:57:56"
+          }
+        },
+        {
+          "id_acceso": 21,
+          "id_usuario": 1,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 17:59:24"
+          }
+        },
+        {
+          "id_acceso": 22,
+          "id_usuario": 2,
+          "id_equipo": 2,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 18:03:37"
+          }
+        },
+        {
+          "id_acceso": 23,
+          "id_usuario": 1,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 18:04:25"
+          }
+        },
+        {
+          "id_acceso": 24,
+          "id_usuario": 3,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:07:27"
+          }
+        },
+        {
+          "id_acceso": 25,
+          "id_usuario": 2,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:08:05"
+          }
+        },
+        {
+          "id_acceso": 26,
+          "id_usuario": 2,
+          "id_equipo": 2,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:16:25"
+          }
+        },
+        {
+          "id_acceso": 27,
+          "id_usuario": 3,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:21:00"
+          }
+        },
+        {
+          "id_acceso": 28,
+          "id_usuario": 2,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:23:16"
+          }
+        },
+        {
+          "id_acceso": 29,
+          "id_usuario": 3,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:26:24"
+          }
+        },
+        {
+          "id_acceso": 30,
+          "id_usuario": 2,
+          "id_equipo": 3,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:28:43"
+          }
+        },
+        {
+          "id_acceso": 31,
+          "id_usuario": 3,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:43:23"
+          }
+        },
+        {
+          "id_acceso": 32,
+          "id_usuario": 2,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:43:39"
+          }
+        },
+        {
+          "id_acceso": 33,
+          "id_usuario": 4,
+          "id_equipo": 1,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-06 12:42:35"
+          }
+        },
+        {
+          "id_acceso": 34,
+          "id_usuario": 2,
+          "id_equipo": 3,
+          "tipo": "Entrada",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-12 16:52:53"
+          }
+        },
+        {
+          "id_acceso": 35,
+          "id_usuario": 2,
+          "id_equipo": null,
+          "tipo": "Salida",
+          "fecha_hora": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-13 12:38:51"
+          }
+        }
+      ]
+    },
+    "equipo": {
+      "columnas": [
+        "id_equipo",
+        "codigo",
+        "nombre",
+        "tipo",
+        "ubicacion",
+        "estado",
+        "condicion",
+        "id_usuario_asignado",
+        "fecha_registro"
+      ],
+      "filas": [
+        {
+          "id_equipo": 1,
+          "codigo": "EQ-001",
+          "nombre": "PC-LAB-001",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 1",
+          "estado": "En uso",
+          "condicion": "Funcional",
+          "id_usuario_asignado": 4,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:56"
+          }
+        },
+        {
+          "id_equipo": 2,
+          "codigo": "EQ-002",
+          "nombre": "PC-LAB-002",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 2",
+          "estado": "Mantenimiento",
+          "condicion": "",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:56"
+          }
+        },
+        {
+          "id_equipo": 3,
+          "codigo": "EQ-003",
+          "nombre": "PC-LAB-003",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 3",
+          "estado": "Disponible",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:56"
+          }
+        },
+        {
+          "id_equipo": 4,
+          "codigo": "EQ-004",
+          "nombre": "PC-LAB-004",
+          "tipo": "Computadora",
+          "ubicacion": "Fila A - Puesto 4",
+          "estado": "Disponible",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:56"
+          }
+        },
+        {
+          "id_equipo": 5,
+          "codigo": "EQ-005",
+          "nombre": "PC-LAB-005",
+          "tipo": "Computadora",
+          "ubicacion": "Fila B - Puesto 1",
+          "estado": "Disponible",
+          "condicion": "Funcional",
+          "id_usuario_asignado": null,
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:56"
+          }
+        }
+      ]
+    },
+    "incidencia": {
+      "columnas": [
+        "id_incidencia",
+        "folio",
+        "id_equipo",
+        "descripcion",
+        "estado",
+        "id_usuario_reporta",
+        "fecha_reporte",
+        "fecha_actualizacion"
+      ],
+      "filas": [
+        {
+          "id_incidencia": 2,
+          "folio": "INC-001",
+          "id_equipo": 4,
+          "descripcion": "no enciende el monitor",
+          "estado": "Resuelta",
+          "id_usuario_reporta": 1,
+          "fecha_reporte": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:42:31"
+          },
+          "fecha_actualizacion": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-13 12:43:17"
+          }
+        }
+      ]
+    },
+    "usuario": {
+      "columnas": [
+        "id_usuario",
+        "nombre",
+        "numero_control",
+        "carrera",
+        "grupo",
+        "correo",
+        "password",
+        "rol",
+        "estado",
+        "credencial_codigo",
+        "fecha_registro"
+      ],
+      "filas": [
+        {
+          "id_usuario": 1,
+          "nombre": "Administrador",
+          "numero_control": "0001",
+          "carrera": "Sistemas",
+          "grupo": "9A",
+          "correo": "admin@test.com",
+          "password": "$2b$12$wgYTpk6yZzTSp8l/AlKCdeeYboBM0MqcaZvgA1be1kCP4SGyE09Zi",
+          "rol": "Administrador",
+          "estado": "Activo",
+          "credencial_codigo": "USR-001-2026",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-03 18:34:55"
+          }
+        },
+        {
+          "id_usuario": 2,
+          "nombre": "LUIS HUMBERTO SOSA PATRICIO",
+          "numero_control": "23VC0019",
+          "carrera": "INGENIERIA EN SISTEMAS COMPUTACIONALES",
+          "grupo": "6A",
+          "correo": "luis.sosa@itsvc.edu.mx",
+          "password": "$2b$12$5eTdFufaBEuWMkqSTGzRG.e9pWc8//idGMYX36sYsDAhaRf1G/vcG",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "23VC0019",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-04 17:37:29"
+          }
+        },
+        {
+          "id_usuario": 3,
+          "nombre": "LUIS GUSTAVO GONZALEZ RODRIGUEZ",
+          "numero_control": "23VC0020",
+          "carrera": "ING. GESTION EMPRESARIAL",
+          "grupo": "2A",
+          "correo": "betito.coc.funny123@gmail.com",
+          "password": "$2b$12$Gif506ZPgwzvCpu7r0Ucxed5DAGbVpmRv2hDgPX5FdWxmKGMEgl/a",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "23VC0020",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-05 19:00:59"
+          }
+        },
+        {
+          "id_usuario": 4,
+          "nombre": "LUIS ROSALES DE JESUS",
+          "numero_control": "23VC0083",
+          "carrera": "ING. SISTEMAS COMPUTACIONALES",
+          "grupo": "6A",
+          "correo": "lursl37@gmail.com",
+          "password": "$2b$12$6nH3aS5rK83qKihjoxHEtezCBLjjX3YxoktsGT9fYMEvgDsAwYH5q",
+          "rol": "Estudiante",
+          "estado": "Activo",
+          "credencial_codigo": "23VC0083",
+          "fecha_registro": {
+            "__tipo__": "datetime",
+            "valor": "2026-05-06 12:41:49"
+          }
+        }
+      ]
+    }
+  }
+}

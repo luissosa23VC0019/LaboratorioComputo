@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gestión de Usuarios</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+.tooltip { position: relative; }
+.tooltip:hover::after{
+  content: attr(data-label);
+  position: absolute;
+  left: 72px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.label{ transition: all .2s ease; }
+.sidebar-collapsed .label{ display:none; }
+.sidebar-collapsed{ width: 80px !important; }
+.sidebar-collapsed .menu-item{ justify-content:center; }
+
+.menu-icon{
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+}
+
+.menu-active{
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.modal{
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.hidden{ display:none; }
+*{ transition: all .2s ease; }
+</style>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex">
+
+<!-- ===== SIDEBAR ===== -->
+<div id="sidebar"
+class="fixed h-screen bg-gradient-to-b from-indigo-600 to-indigo-900 text-white w-64 flex flex-col px-2 py-3">
+
+  <div class="flex items-center gap-3 px-3 py-3 font-semibold text-lg">
+    🧪 <span class="label">Lab Manager</span>
+  </div>
+
+  <nav class="flex-1 mt-2 space-y-1">
+
+    <a href="/dashboard"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10"
+    data-label="Panel Principal">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="4"/>
+        <rect x="14" y="10" width="7" height="11"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span class="label text-sm">Panel Principal</span>
+    </a>
+
+    <a href="/usuarios"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl menu-active"
+    data-label="Gestión de Usuarios">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+        <circle cx="9.5" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      <span class="label text-sm">Gestión de Usuarios</span>
+    </a>
+
+    <a href="/acceso"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10"
+    data-label="Control de Acceso">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="5" y="11" width="14" height="10"/>
+        <path d="M8 11V7a4 4 0 118 0v4"/>
+      </svg>
+      <span class="label text-sm">Control de Acceso</span>
+    </a>
+
+    <a href="/equipos" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Gestión de Equipos">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="12"/>
+        <path d="M8 20h8"/>
+      </svg>
+      <span class="label text-sm">Gestión de Equipos</span>
+    </a>
+
+    <a href="/incidencias" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Incidencias">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 9v2m0 4h.01M5 19h14L12 5 5 19z"/>
+      </svg>
+      <span class="label text-sm">Incidencias</span>
+    </a>
+
+    <a href="/reportes" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Reportes y Bitácora">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <path d="M16 13H8"/>
+        <path d="M16 17H8"/>
+        <path d="M10 9H8"/>
+      </svg>
+      <span class="label text-sm">Reportes y Bitácora</span>
+    </a>
+
+    <a href="/respaldos" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Respaldos">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+      </svg>
+      <span class="label text-sm">Respaldos</span>
+    </a>
+
+  </nav>
+
+  <div class="mt-auto">
+    <a href="/logout" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Cerrar sesión">
+      🚪 <span class="label text-sm">Cerrar sesión</span>
+    </a>
+  </div>
+
+</div>
+
+<!-- ===== MAIN ===== -->
+<div id="main" class="flex-1 ml-64">
+
+<div class="bg-white shadow px-6 py-3 flex justify-between items-center">
+  <button id="toggleBtn" class="text-xl">☰</button>
+
+  <div class="flex items-center gap-3">
+    <div class="text-right leading-tight">
+      <div class="text-sm font-semibold">{{ session['user_name'] }}</div>
+      <div class="text-xs text-gray-500">{{ session['rol'] }}</div>
+    </div>
+    <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+      {{ session['user_name'][0] }}
+    </div>
+  </div>
+</div>
+
+<div class="p-6">
+  <div class="flex items-start justify-between gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl font-semibold">Gestión de Usuarios</h2>
+      <p class="text-gray-500">Administre usuarios y genere credenciales digitales</p>
+    </div>
+
+    <button id="btnNuevo" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="8.5" cy="7" r="4"/>
+        <path d="M20 8v6"/>
+        <path d="M23 11h-6"/>
+      </svg>
+      Registrar Usuario
+    </button>
+  </div>
+
+  {% if mensaje %}
+  <div class="mb-4 rounded-lg px-4 py-3 text-sm {% if tipo_mensaje == 'error' %}bg-red-50 text-red-700{% else %}bg-green-50 text-green-700{% endif %}">
+    {{ mensaje }}
+  </div>
+  {% endif %}
+
+  <div id="formPanel" class="bg-white p-5 rounded-xl shadow mb-6 hidden">
+    <h3 id="formTitle" class="font-semibold mb-4">Registrar Nuevo Usuario</h3>
+
+    <form id="usuarioForm" method="POST" action="/usuarios/crear">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Nombre(s)</label>
+          <input name="nombres" id="nombres" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: Juan Carlos" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Apellido Paterno</label>
+          <input name="apellido_paterno" id="apellido_paterno" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: Pérez" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Apellido Materno</label>
+          <input name="apellido_materno" id="apellido_materno" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: García" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Correo Electrónico</label>
+          <input name="correo" id="correo" type="email" class="w-full border rounded-lg px-3 py-2" placeholder="juan.perez@universidad.edu" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Matrícula / Número de Control</label>
+          <input name="numero_control" id="numero_control" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: 2023100456" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Rol</label>
+          <select name="rol" id="rol" class="w-full border rounded-lg px-3 py-2">
+            {% for rol in roles %}
+            <option value="{{ rol }}">{{ rol }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div id="campoCarrera">
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Carrera</label>
+          <input name="carrera" id="carrera" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: Ingeniería en Sistemas">
+        </div>
+
+        <div id="campoGrupo">
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Grupo</label>
+          <input name="grupo" id="grupo" type="text" class="w-full border rounded-lg px-3 py-2" placeholder="Ej: 9A">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm text-gray-700 mb-2">Estado</label>
+          <select name="estado" id="estado" class="w-full border rounded-lg px-3 py-2">
+            {% for estado in estados %}
+            <option value="{{ estado }}">{{ estado }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-3 mt-5">
+        <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg font-semibold" type="submit">Guardar</button>
+        <button id="btnCancelar" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-5 py-2 rounded-lg font-semibold" type="button">Cancelar</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="bg-white rounded-xl shadow p-4 mb-4">
+    <div class="grid grid-cols-1 md:grid-cols-[1fr_180px_180px_auto] gap-3 items-end">
+      <div>
+        <label class="block font-semibold text-sm text-gray-700 mb-2">Buscar usuario</label>
+        <input id="buscarUsuarios" type="search" class="w-full border rounded-lg px-3 py-2" placeholder="Nombre, correo o matrícula">
+      </div>
+
+      <div>
+        <label class="block font-semibold text-sm text-gray-700 mb-2">Rol</label>
+        <select id="filtroRol" class="w-full border rounded-lg px-3 py-2">
+          <option value="">Todos</option>
+          {% for rol in roles %}
+          <option value="{{ rol }}">{{ rol }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-semibold text-sm text-gray-700 mb-2">Estado</label>
+        <select id="filtroEstado" class="w-full border rounded-lg px-3 py-2">
+          <option value="">Todos</option>
+          {% for estado in estados %}
+          <option value="{{ estado }}">{{ estado }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button id="limpiarFiltros" type="button" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-semibold">Limpiar</button>
+    </div>
+
+    <div class="mt-3 text-sm text-gray-500">
+      <span id="contadorUsuarios">{{ usuarios|length }} de {{ usuarios|length }} usuarios</span>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl shadow overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 text-gray-700">
+        <tr>
+          <th class="text-left px-5 py-3">Nombre</th>
+          <th class="text-left px-5 py-3">Correo</th>
+          <th class="text-left px-5 py-3">Matrícula</th>
+          <th class="text-left px-5 py-3">Rol</th>
+          <th class="text-left px-5 py-3">Estado</th>
+          <th class="text-left px-5 py-3">Fecha Registro</th>
+          <th class="text-center px-5 py-3">Acciones</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for usuario in usuarios %}
+        <tr class="usuario-row" data-search="{{ (usuario.nombre ~ ' ' ~ usuario.correo ~ ' ' ~ usuario.numero_control)|lower }}" data-rol="{{ usuario.rol }}" data-estado="{{ usuario.estado }}">
+          <td class="px-5 py-4 font-semibold">{{ usuario.nombre }}</td>
+          <td class="px-5 py-4 text-gray-600">{{ usuario.correo }}</td>
+          <td class="px-5 py-4 font-semibold">{{ usuario.numero_control }}</td>
+          <td class="px-5 py-4">
+            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">{{ usuario.rol }}</span>
+          </td>
+          <td class="px-5 py-4">
+            {% if usuario.estado == 'Activo' %}
+              <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Activo</span>
+            {% else %}
+              <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-xs font-semibold">Inactivo</span>
+            {% endif %}
+          </td>
+          <td class="px-5 py-4 text-gray-500">
+            {{ usuario.fecha_registro or 'N/A' }}
+          </td>
+          <td class="px-5 py-4">
+            <div class="flex justify-center gap-4">
+              <button type="button" class="text-indigo-600 hover:text-indigo-800 btnQR" data-id="{{ usuario.id_usuario }}" title="Ver QR">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3z"/>
+                  <path d="M15 15h2v2h-2zM19 15h2v6h-2zM15 19h2v2h-2z"/>
+                </svg>
+              </button>
+
+              <form method="POST" action="/usuarios/{{ usuario.id_usuario }}/enviar-credencial" onsubmit="return confirm('¿Enviar la credencial virtual a {{ usuario.correo }}?')">
+                <button class="text-green-600 hover:text-green-800" type="submit" title="Enviar credencial">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16v16H4z"/>
+                    <path d="M22 6l-10 7L2 6"/>
+                  </svg>
+                </button>
+              </form>
+
+              <button type="button" class="text-blue-600 hover:text-blue-800 btnEditar" data-id="{{ usuario.id_usuario }}" title="Editar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9"/>
+                  <path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/>
+                </svg>
+              </button>
+
+              <form method="POST" action="/usuarios/{{ usuario.id_usuario }}/eliminar" onsubmit="return confirm('¿Marcar este usuario como inactivo?')">
+                <button class="text-red-600 hover:text-red-800" type="submit" title="Desactivar">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18"/>
+                    <path d="M8 6V4h8v2"/>
+                    <path d="M19 6l-1 14H6L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="px-5 py-8 text-center text-gray-500">No hay usuarios registrados.</td>
+        </tr>
+        {% endfor %}
+        <tr id="sinResultados" class="hidden">
+          <td colspan="7" class="px-5 py-8 text-center text-gray-500">No se encontraron usuarios con esos filtros.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ===== MODAL CREDENCIAL ===== -->
+<div id="modalCredencial" class="modal hidden">
+  <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-6">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="font-semibold text-lg">Credencial Virtual</h3>
+      <button id="cerrarCredencial" class="text-gray-500 hover:text-gray-800 text-2xl" type="button">&times;</button>
+    </div>
+
+    <div id="credencialCard" class="relative overflow-hidden rounded-2xl border border-gray-300 bg-white h-64">
+      <div class="absolute inset-0 text-[120px] font-bold text-gray-100 rotate-[-24deg] flex items-center justify-center">TEC</div>
+      <div class="absolute bottom-0 left-0 right-0 h-16 bg-blue-900"></div>
+      <div class="absolute bottom-16 left-0 right-0 h-10 bg-gray-300 rounded-tr-[70%]"></div>
+
+      <div class="relative z-10 grid grid-cols-12 h-full p-6">
+        <div class="col-span-4 flex items-center justify-center">
+          <div class="bg-white border-2 border-gray-500 w-36 h-36 flex items-center justify-center">
+            <div id="qrBox"></div>
+          </div>
+        </div>
+
+        <div class="col-span-8">
+          <div class="text-blue-900 font-bold text-center mb-4">ESTUDIANTE</div>
+          <div class="text-blue-900 font-bold text-2xl leading-tight mb-5">TECNOLÓGICO<br>NACIONAL DE MÉXICO</div>
+
+          <div class="grid grid-cols-[85px_1fr] gap-y-1 text-sm">
+            <div class="text-gray-600">Nombre:</div>
+            <div id="credNombre" class="font-bold"></div>
+            <div class="text-gray-600">Carrera:</div>
+            <div id="credCarrera" class="font-bold"></div>
+            <div class="text-gray-600">Control:</div>
+            <div id="credControl" class="font-bold"></div>
+            <div class="text-gray-600">Grupo:</div>
+            <div id="credGrupo" class="font-bold"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-end gap-3 mt-4">
+      <a id="abrirCredencial" href="#" target="_blank" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-semibold">Abrir</a>
+      <button id="imprimirCredencial" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold">Imprimir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const usuarios = {{ usuarios|tojson }};
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+const toggleBtn = document.getElementById("toggleBtn");
+const formPanel = document.getElementById("formPanel");
+const usuarioForm = document.getElementById("usuarioForm");
+const formTitle = document.getElementById("formTitle");
+const buscarUsuarios = document.getElementById("buscarUsuarios");
+const filtroRol = document.getElementById("filtroRol");
+const filtroEstado = document.getElementById("filtroEstado");
+const limpiarFiltros = document.getElementById("limpiarFiltros");
+const contadorUsuarios = document.getElementById("contadorUsuarios");
+const sinResultados = document.getElementById("sinResultados");
+const filasUsuarios = Array.from(document.querySelectorAll(".usuario-row"));
+
+let collapsed = localStorage.getItem("sidebar") === "true";
+
+function applyState(){
+  if(collapsed){
+    sidebar.classList.add("sidebar-collapsed");
+    main.classList.replace("ml-64","ml-20");
+  }else{
+    sidebar.classList.remove("sidebar-collapsed");
+    main.classList.replace("ml-20","ml-64");
+  }
+}
+applyState();
+
+toggleBtn.addEventListener("click", ()=>{
+  collapsed = !collapsed;
+  localStorage.setItem("sidebar", collapsed);
+  applyState();
+});
+
+function buscarUsuario(id){
+  return usuarios.find(usuario => String(usuario.id_usuario) === String(id));
+}
+
+function normalizarBusqueda(texto){
+  return (texto || "")
+    .toString()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function aplicarFiltrosUsuarios(){
+  const busqueda = normalizarBusqueda(buscarUsuarios.value);
+  const rol = filtroRol.value;
+  const estado = filtroEstado.value;
+  let visibles = 0;
+
+  filasUsuarios.forEach(fila => {
+    const coincideBusqueda = normalizarBusqueda(fila.dataset.search).includes(busqueda);
+    const coincideRol = !rol || fila.dataset.rol === rol;
+    const coincideEstado = !estado || fila.dataset.estado === estado;
+    const visible = coincideBusqueda && coincideRol && coincideEstado;
+
+    fila.classList.toggle("hidden", !visible);
+    if(visible) visibles += 1;
+  });
+
+  if(contadorUsuarios){
+    contadorUsuarios.textContent = `${visibles} de ${filasUsuarios.length} usuarios`;
+  }
+
+  if(sinResultados){
+    sinResultados.classList.toggle("hidden", visibles > 0 || filasUsuarios.length === 0);
+  }
+}
+
+buscarUsuarios.addEventListener("input", aplicarFiltrosUsuarios);
+filtroRol.addEventListener("change", aplicarFiltrosUsuarios);
+filtroEstado.addEventListener("change", aplicarFiltrosUsuarios);
+limpiarFiltros.addEventListener("click", () => {
+  buscarUsuarios.value = "";
+  filtroRol.value = "";
+  filtroEstado.value = "";
+  aplicarFiltrosUsuarios();
+});
+aplicarFiltrosUsuarios();
+
+function limpiarFormulario(){
+  usuarioForm.reset();
+  usuarioForm.action = "/usuarios/crear";
+  formTitle.textContent = "Registrar Nuevo Usuario";
+  document.getElementById("rol").value = "Estudiante";
+  document.getElementById("estado").value = "Activo";
+  actualizarCamposAcademicos();
+}
+
+function actualizarCamposAcademicos(){
+  const rol = document.getElementById("rol").value;
+  const mostrar = rol === "Estudiante";
+  const campoCarrera = document.getElementById("campoCarrera");
+  const campoGrupo = document.getElementById("campoGrupo");
+
+  campoCarrera.classList.toggle("hidden", !mostrar);
+  campoGrupo.classList.toggle("hidden", !mostrar);
+
+  if(!mostrar){
+    document.getElementById("carrera").value = "";
+    document.getElementById("grupo").value = "";
+  }
+}
+
+document.getElementById("btnNuevo").addEventListener("click", () => {
+  limpiarFormulario();
+  formPanel.classList.remove("hidden");
+});
+
+document.getElementById("btnCancelar").addEventListener("click", () => {
+  limpiarFormulario();
+  formPanel.classList.add("hidden");
+});
+
+document.querySelectorAll(".btnEditar").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const usuario = buscarUsuario(btn.dataset.id);
+    if(!usuario) return;
+
+    formPanel.classList.remove("hidden");
+    formTitle.textContent = "Modificar Usuario";
+    usuarioForm.action = `/usuarios/${usuario.id_usuario}/editar`;
+    document.getElementById("nombres").value = usuario.nombres || "";
+    document.getElementById("apellido_paterno").value = usuario.apellido_paterno || "";
+    document.getElementById("apellido_materno").value = usuario.apellido_materno || "";
+    document.getElementById("correo").value = usuario.correo || "";
+    document.getElementById("numero_control").value = usuario.numero_control || "";
+    document.getElementById("carrera").value = usuario.carrera || "";
+    document.getElementById("grupo").value = usuario.grupo || "";
+    document.getElementById("rol").value = usuario.rol || "Estudiante";
+    document.getElementById("estado").value = usuario.estado || "Activo";
+    actualizarCamposAcademicos();
+    formPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+document.getElementById("rol").addEventListener("change", actualizarCamposAcademicos);
+actualizarCamposAcademicos();
+
+function mostrarCredencial(usuario){
+  document.getElementById("credNombre").textContent = usuario.nombre || "";
+  document.getElementById("credCarrera").textContent = usuario.carrera || "N/A";
+  document.getElementById("credControl").textContent = usuario.numero_control || "";
+  document.getElementById("credGrupo").textContent = usuario.grupo || "N/A";
+  document.getElementById("abrirCredencial").href = `/usuarios/${usuario.id_usuario}/credencial`;
+
+  const qrBox = document.getElementById("qrBox");
+  qrBox.innerHTML = "";
+  new QRCode(qrBox, {
+    text: usuario.numero_control || "",
+    width: 120,
+    height: 120,
+    correctLevel: QRCode.CorrectLevel.M
+  });
+
+  document.getElementById("modalCredencial").classList.remove("hidden");
+}
+
+document.querySelectorAll(".btnQR").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const usuario = buscarUsuario(btn.dataset.id);
+    if(usuario) mostrarCredencial(usuario);
+  });
+});
+
+document.getElementById("cerrarCredencial").addEventListener("click", () => {
+  document.getElementById("modalCredencial").classList.add("hidden");
+});
+
+document.getElementById("imprimirCredencial").addEventListener("click", () => {
+  window.print();
+});
+</script>
+
+</body>
+</html>
+

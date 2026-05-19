@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Control de Acceso</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@zxing/library@latest"></script>
+<style>
+/* ===== TU CSS ORIGINAL ===== */
+.tooltip { position: relative; }
+.tooltip:hover::after{
+  content: attr(data-label);
+  position: absolute;
+  left: 72px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0.95;
+}
+
+.label{ transition: all .2s ease; }
+.sidebar-collapsed .label{ display:none; }
+.sidebar-collapsed{ width: 80px !important; }
+.sidebar-collapsed .menu-item{ justify-content:center; }
+
+.menu-icon{
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+}
+
+.menu-active{
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+*{ transition: all .2s ease; }
+
+/* ===== FIX QR ===== */
+#reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+#reader__scan_region img { display:none !important; }
+
+/* ===== TOAST (si ya lo usabas) ===== */
+.toast{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  display:none;
+  z-index:9999;
+}
+
+/* ===== CONFIRMACIÓN PRO ===== */
+.confirmacion{
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.hidden{ display:none; }
+
+.contenido{
+  text-align:center;
+  color:white;
+  animation:scaleIn .4s ease;
+}
+.icono{
+  font-size:120px;
+  margin-bottom:20px;
+}
+.icono.entrada{ color:#22c55e; }
+.icono.salida{ color:#ef4444; }
+.icono.aviso{ color:#f59e0b; }
+
+@keyframes scaleIn{
+  from{ transform:scale(.5); opacity:0; }
+  to{ transform:scale(1); opacity:1; }
+}
+#reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  filter: contrast(1.4) brightness(1.1);
+}
+</style>
+</head>
+
+<body class="bg-gray-100">
+
+<div class="flex">
+
+<!-- ===== SIDEBAR (INTACTO) ===== -->
+<div id="sidebar"
+class="fixed h-screen bg-gradient-to-b from-indigo-600 to-indigo-900 text-white w-64 flex flex-col px-2 py-3">
+
+  <div class="flex items-center gap-3 px-3 py-3 font-semibold text-lg">
+    🧪 <span class="label">Lab Manager</span>
+  </div>
+
+  <nav class="flex-1 mt-2 space-y-1">
+
+    <!-- PANEL -->
+    <a href="/dashboard"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10"
+    data-label="Panel Principal">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="7" height="7"/>
+        <rect x="14" y="3" width="7" height="4"/>
+        <rect x="14" y="10" width="7" height="11"/>
+        <rect x="3" y="14" width="7" height="7"/>
+      </svg>
+      <span class="label text-sm">Panel Principal</span>
+    </a>
+
+    <!-- USUARIOS -->
+    <a href="/usuarios"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10"
+    data-label="Gestión de Usuarios">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/>
+        <circle cx="9.5" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      <span class="label text-sm">Gestión de Usuarios</span>
+    </a>
+
+    <!-- ACCESO -->
+    <a href="/acceso"
+    class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl menu-active"
+    data-label="Control de Acceso">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="5" y="11" width="14" height="10"/>
+        <path d="M8 11V7a4 4 0 118 0v4"/>
+      </svg>
+      <span class="label text-sm">Control de Acceso</span>
+    </a>
+
+    <!-- EQUIPOS -->
+    <a href="/equipos" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Gestión de Equipos">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="4" width="18" height="12"/>
+        <path d="M8 20h8"/>
+      </svg>
+      <span class="label text-sm">Gestión de Equipos</span>
+    </a>
+
+    <!-- INCIDENCIAS -->
+    <a href="/incidencias" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Incidencias">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 9v2m0 4h.01M5 19h14L12 5 5 19z"/>
+      </svg>
+      <span class="label text-sm">Incidencias</span>
+    </a>
+
+    <!-- REPORTES -->
+    <a href="/reportes" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Reportes y Bitácora">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <path d="M14 2v6h6"/>
+        <path d="M16 13H8"/>
+        <path d="M16 17H8"/>
+        <path d="M10 9H8"/>
+      </svg>
+      <span class="label text-sm">Reportes y Bitácora</span>
+    </a>
+
+    <!-- RESPALDOS -->
+    <a href="/respaldos" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10" data-label="Respaldos">
+      <svg class="menu-icon" fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+        <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/>
+        <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+      </svg>
+      <span class="label text-sm">Respaldos</span>
+    </a>
+
+  </nav>
+
+  <div class="mt-auto">
+    <a href="/logout" class="menu-item tooltip flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/10">
+      🚪 <span class="label text-sm">Cerrar sesión</span>
+    </a>
+  </div>
+
+</div>
+
+<!-- ===== MAIN ===== -->
+<div id="main" class="flex-1 ml-64">
+
+<!-- HEADER -->
+<div class="bg-white shadow px-6 py-3 flex justify-between items-center">
+  <button id="toggleBtn" class="text-xl">☰</button>
+
+  <div class="flex items-center gap-3">
+    <div class="text-right leading-tight">
+      <div class="text-sm font-semibold">{{ session['user_name'] }}</div>
+      <div class="text-xs text-gray-500">{{ session['rol'] }}</div>
+    </div>
+    <div class="w-10 h-10 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold">
+      {{ session['user_name'][0] }}
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="p-6">
+<h2 class="text-2xl font-semibold mb-6">Control de Acceso</h2>
+
+<div class="grid grid-cols-12 gap-6">
+
+<!-- LEFT -->
+<div class="col-span-7 bg-white p-5 rounded-xl shadow">
+
+<h3 class="font-semibold mb-3">Escanear Código QR</h3>
+
+<div class="h-64 bg-black rounded-lg overflow-hidden">
+  <div id="reader" class="w-full h-full">
+    <video id="qr-video" class="w-full h-full" autoplay muted playsinline></video>
+  </div>
+</div>
+<p id="qrStatus" class="mt-2 text-sm text-gray-500">Iniciando camara...</p>
+
+<p class="mt-4 text-sm text-gray-500">O ingrese el código manualmente</p>
+
+<form method="POST" id="accesoForm">
+  <input type="hidden" name="registro_token" value="{{ registro_token }}">
+  <input type="text" name="codigo" id="codigo" class="w-full border p-2 rounded mt-2" placeholder="USR-001-2026" autocomplete="off">
+  <button class="w-full mt-4 bg-green-500 text-white py-2 rounded-lg">
+    Registrar Acceso
+  </button>
+</form>
+
+<p class="mt-3 text-red-500">{{ mensaje }}</p>
+
+</div>
+
+<!-- RIGHT -->
+<div class="col-span-5 bg-white p-5 rounded-xl shadow">
+<h3 class="font-semibold mb-4 flex items-center gap-2">
+🕒 Historial de Accesos (Hoy)
+</h3>
+
+{% for h in historial %}
+<div class="bg-gray-50 rounded-xl p-4 mb-3 flex justify-between items-center">
+  <div>
+    <div class="font-semibold text-sm">{{ h.nombre }}</div>
+    <div class="text-xs text-gray-500">Equipo: {{ h.equipo }}</div>
+    <div class="text-xs text-gray-400 mt-1">⏱ {{ h.hora }}</div>
+  </div>
+  <div>
+    {% if h.tipo == 'Entrada' %}
+      <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs">Entrada</span>
+    {% else %}
+      <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-xs">Salida</span>
+    {% endif %}
+  </div>
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- ===== CONFIRMACIÓN PRO ===== -->
+<div id="confirmacion" class="confirmacion hidden">
+  <div class="contenido">
+    <div id="iconoConfirmacion" class="icono">✔</div>
+    <h1 id="mensajeConfirmacion"></h1>
+    <p id="equipoConfirmacion"></p>
+  </div>
+</div>
+
+<!-- SONIDOS -->
+<audio id="soundEntrada" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="></audio>
+<audio id="soundSalida" src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA="></audio>
+
+<!-- ===== JS ===== -->
+<script>
+const sidebar = document.getElementById("sidebar");
+const main = document.getElementById("main");
+const toggleBtn = document.getElementById("toggleBtn");
+
+let collapsed = localStorage.getItem("sidebar") === "true";
+
+function applyState(){
+  if(collapsed){
+    sidebar.classList.add("sidebar-collapsed");
+    main.classList.replace("ml-64","ml-20");
+  }else{
+    sidebar.classList.remove("sidebar-collapsed");
+    main.classList.replace("ml-20","ml-64");
+  }
+}
+applyState();
+
+toggleBtn.addEventListener("click", ()=>{
+  collapsed = !collapsed;
+  localStorage.setItem("sidebar", collapsed);
+  applyState();
+});
+
+/* ===== QR AUTO (FIX PRO) ===== */
+let codeReader;
+let qrLeido = false;
+
+function setQRStatus(mensaje, esError = false){
+  const status = document.getElementById("qrStatus");
+  if(!status) return;
+
+  status.textContent = mensaje;
+  status.classList.toggle("text-red-500", esError);
+  status.classList.toggle("text-gray-500", !esError);
+}
+
+function limpiarCodigoQR(valor){
+  const texto = (valor || "").trim();
+
+  try{
+    const url = new URL(texto);
+    return (
+      url.searchParams.get("codigo") ||
+      url.searchParams.get("credencial_codigo") ||
+      url.searchParams.get("credencial") ||
+      texto
+    ).trim();
+  }catch(_){
+    return texto;
+  }
+}
+
+function startQR(){
+
+  if(!window.ZXing || !ZXing.BrowserQRCodeReader){
+    setQRStatus("No se pudo cargar la libreria del lector QR.", true);
+    return;
+  }
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setQRStatus("Este navegador no permite usar la camara aqui.", true);
+    return;
+  }
+
+  // evitar múltiples instancias
+  if(codeReader){
+    codeReader.reset();
+  }
+
+  qrLeido = false;
+  codeReader = new ZXing.BrowserQRCodeReader();
+  setQRStatus("Solicitando permiso de camara...");
+
+  codeReader.getVideoInputDevices().then(devices => {
+
+    if(!devices || devices.length === 0){
+      console.log("❌ No hay cámaras");
+      setQRStatus("No se encontro ninguna camara.", true);
+      throw new DOMException("No camera found", "NotFoundError");
+    }
+
+    // 🔥 seleccionar cámara trasera si existe
+    let deviceId = devices[devices.length - 1].deviceId;
+
+    const backCam = devices.find(d =>
+      (d.label || "").toLowerCase().includes("back") ||
+      (d.label || "").toLowerCase().includes("rear") ||
+      (d.label || "").toLowerCase().includes("environment") ||
+      (d.label || "").toLowerCase().includes("trasera") ||
+      (d.label || "").toLowerCase().includes("posterior")
+    );
+
+    if(backCam){
+      deviceId = backCam.deviceId;
+    }
+
+    console.log("📷 Cámara usada:", deviceId);
+
+    return codeReader.decodeFromVideoDevice(
+      deviceId,
+      "qr-video",
+      (result, err) => {
+
+        if(result && !qrLeido){
+          qrLeido = true;
+
+          codeReader.reset(); // detener cámara
+
+          const codigoQR = typeof result.getText === "function"
+            ? result.getText()
+            : result.text;
+          const codigoLimpio = limpiarCodigoQR(codigoQR);
+
+          console.log("✅ QR detectado:", codigoQR);
+          document.getElementById("codigo").value = codigoLimpio;
+          setQRStatus("QR leido. Registrando acceso...");
+
+          if(typeof mostrarToast === "function"){
+            mostrarToast("✔ QR leído");
+          }
+
+          document.getElementById("accesoForm").submit();
+        }
+
+        if(err && err.name !== "NotFoundException"){
+          console.warn("QR scanner:", err);
+        }
+      }
+    );
+
+  }).then(() => {
+    if(!qrLeido){
+      setQRStatus("Camara lista. Apunta el codigo QR.");
+    }
+  }).catch(err => {
+    console.log("Error cámara:", err);
+    let mensaje = "No se pudo iniciar la camara.";
+
+    if(err && err.name === "NotAllowedError"){
+      mensaje = "Permiso de camara denegado. Activalo en el navegador.";
+    }else if(err && err.name === "NotFoundError"){
+      mensaje = "No se encontro ninguna camara.";
+    }else if(!window.isSecureContext && !["localhost", "127.0.0.1"].includes(location.hostname)){
+      mensaje = "La camara requiere HTTPS o abrir la app en localhost.";
+    }
+
+    setQRStatus(mensaje, true);
+  });
+}
+
+window.addEventListener("load", startQR);
+
+/* ===== TOAST ===== */
+function mostrarToast(msg){
+  let t = document.getElementById("toast");
+
+  if(!t) return;
+
+  t.innerHTML = msg;
+  t.style.display = "block";
+
+  if(document.getElementById("soundEntrada")){
+    document.getElementById("soundEntrada").play();
+  }
+
+  setTimeout(()=> t.style.display="none",2000);
+}
+
+/* ===== CONFIRMACIÓN ===== */
+function mostrarConfirmacion(tipo, mensaje, equipo){
+  const modal = document.getElementById("confirmacion");
+  const icono = document.getElementById("iconoConfirmacion");
+
+  modal.classList.remove("hidden");
+
+  document.getElementById("mensajeConfirmacion").innerText = mensaje;
+  document.getElementById("equipoConfirmacion").innerText =
+    equipo ? "Equipo: " + equipo : "";
+
+  if(tipo === "Entrada"){
+    icono.className = "icono entrada";
+    icono.innerText = "✔";
+    document.getElementById("soundEntrada")?.play();
+  } else if(tipo === "Salida") {
+    icono.className = "icono salida";
+    icono.innerText = "↩";
+    document.getElementById("soundSalida")?.play();
+  } else {
+    icono.className = "icono aviso";
+    icono.innerText = "!";
+  }
+
+  setTimeout(()=> modal.classList.add("hidden"), 2500);
+}
+</script>
+
+{% if mensaje %}
+<script>
+mostrarConfirmacion(
+  "{{ tipo_registro }}",
+  "{{ mensaje }}",
+  "{{ equipo_nombre }}"
+);
+</script>
+{% endif %}
+
+</body>
+</html>
+
